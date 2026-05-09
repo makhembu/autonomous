@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous AI Browser</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-mode">
+    <div id="title-bar">
+        <div id="drag-region">
+            <span class="app-title">AUTONOMOUS AI</span>
+        </div>
+        <div id="window-controls">
+            <button id="min-btn" class="control-btn">−</button>
+            <button id="max-btn" class="control-btn">□</button>
+            <button id="close-btn" class="control-btn close">×</button>
+        </div>
+    </div>
+
+    <div id="app-container">
+        <aside id="sidebar">
+            <div class="nav-item active" data-tab="dashboard">
+                <span class="icon">📊</span>
+                <span class="label">Dashboard</span>
+            </div>
+            <div class="nav-item" data-tab="chat">
+                <span class="icon">💬</span>
+                <span class="label">AI Chat</span>
+            </div>
+            <div class="nav-item" data-tab="browser">
+                <span class="icon">🌐</span>
+                <span class="label">Browser</span>
+            </div>
+            <div class="nav-item" data-tab="settings">
+                <span class="icon">⚙️</span>
+                <span class="label">Settings</span>
+            </div>
+        </aside>
+
+        <main id="main-content">
+            <!-- Dashboard Tab -->
+            <section id="dashboard-tab" class="tab-content active">
+                <header>
+                    <h1>Dashboard</h1>
+                    <p class="subtitle">Real-time AI monitoring & browser status</p>
+                </header>
+                <div class="grid-container">
+                    <div class="card glass">
+                        <h3>System Status</h3>
+                        <div class="status-indicator">
+                            <span class="dot online"></span>
+                            <span>AI Engine: Ready</span>
+                        </div>
+                    </div>
+                    <div class="card glass">
+                        <h3>Browser Session</h3>
+                        <p id="browser-status">Idle</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Tab -->
+            <section id="chat-tab" class="tab-content">
+                <header>
+                    <h1>AI Assistant</h1>
+                    <p class="subtitle">Direct browser agent orchestration</p>
+                </header>
+                <div id="chat-container" class="glass">
+                    <div id="chat-history">
+                        <div class="message assistant">Hello! I am ready to help you with browser automation. Please ensure your API key is configured in Settings.</div>
+                    </div>
+                    <div id="chat-input-area">
+                        <textarea id="user-input" placeholder="Type an instruction (e.g., 'Go to google and find latest AI news')"></textarea>
+                        <button id="send-btn" class="btn-primary">Send Instruction</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Tab -->
+            <section id="settings-tab" class="tab-content">
+                <header>
+                    <h1>Settings</h1>
+                </header>
+                <div class="settings-form glass">
+                    <div class="form-group">
+                        <label>Gemini API Key</label>
+                        <input type="password" id="api-key" placeholder="Enter your Gemini API key">
+                        <div class="button-group">
+                            <button id="save-settings" class="btn-primary">Save Configuration</button>
+                            <button id="test-settings" class="btn-secondary">Test Connection</button>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="form-group">
+                        <label>Browser Profile Path (Optional) <span id="profile-display" class="profile-info"></span></label>
+                        <input type="text" id="profile-path" placeholder="C:\Users\...\Chrome\User Data\Default">
+                    </div>
+                    <div id="settings-logs">
+                        <div class="log-entry">System ready...</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
